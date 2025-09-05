@@ -77,6 +77,10 @@ def make_teleoperator_from_config(config: TeleoperatorConfig) -> Teleoperator:
         from .reachy2_teleoperator import Reachy2Teleoperator
 
         return Reachy2Teleoperator(config)
+    elif config.type == "dk1_leader":
+        from trlc_dk1.leader import DK1Leader
+
+        return DK1Leader(config)
     else:
         try:
             return cast(Teleoperator, make_device_from_device_class(config))
